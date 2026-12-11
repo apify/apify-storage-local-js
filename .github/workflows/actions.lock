@@ -12,6 +12,7 @@ workflows:
         - 'actions/setup-node@v6.5.0'
         - 'apify/actions@v1.0.0'
         - 'apify/actions@v1.1.2'
+        - 'apify/actions@v1.15.0'
         - 'damianreeves/write-file-action@master'
         - 'lewagon/wait-on-check-action@v1.6.0'
     '.github/workflows/publish_to_npm.yaml':
@@ -23,6 +24,7 @@ workflows:
         - 'actions/setup-node@v6.5.0'
         - 'apify/actions@v1.0.0'
         - 'apify/actions@v1.1.2'
+        - 'apify/actions@v1.15.0'
         - 'damianreeves/write-file-action@master'
         - 'softprops/action-gh-release@v2.6.2'
 dependencies:
@@ -74,6 +76,11 @@ dependencies:
             - 'actions/github-script@v8'
             - 'pierotofy/set-swap-space@v1.0'
             - 'pnpm/action-setup@v6.0.8'
+    'apify/actions@v1.15.0':
+        ref: 'v1.15.0'
+        commit: 'sha1-fdcde7e606040a4668377b94402d43f37acd5b19'
+        owner_id: 24586296
+        repo_id: 1238646352
     'damianreeves/write-file-action@master':
         ref: 'master'
         commit: 'sha1-7d5624061f5b9d729a2acb90d4d8ea9f2f6e3ddf'
