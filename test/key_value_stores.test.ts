@@ -304,6 +304,25 @@ describe('getRecord', () => {
         expect(record).toEqual(expectedRecord);
     });
 
+    test('returns stream for records with non-common extensions', async () => {
+        const savedRecord = numToRecord(7); // buffer_7.bin (seeded in 'second')
+        const expectedRecord = stripRecord(savedRecord);
+
+        const record = (await storageLocal.keyValueStore('second').getRecord(savedRecord.key, { stream: true }))!;
+        expect(record.value).toBeInstanceOf(stream.Readable);
+        const chunks = [];
+        for await (const chunk of record.value) {
+            chunks.push(chunk);
+        }
+        record.value = Buffer.concat(chunks);
+        expect(record).toEqual(expectedRecord);
+    });
+
+    test('returns undefined for a missing key when streaming', async () => {
+        const record = await storageLocal.keyValueStore(storeName).getRecord('missing-key', { stream: true });
+        expect(record).toBeUndefined();
+    });
+
     describe('throws', () => {
         test('when store does not exist', async () => {
             const id = 'non-existent';
