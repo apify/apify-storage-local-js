@@ -353,6 +353,16 @@ export class KeyValueStoreClient {
      * @private
      */
     private async _handleFile(key: string, handler: (...args: any[]) => unknown | Promise<unknown>) {
+        // createReadStream returns a stream without checking whether the file exists,
+        // so probing common extensions would always succeed with the first candidate
+        // (usually .json) and fail later with ENOENT while reading. Look up the actual
+        // file name from the directory listing instead.
+        if (handler === createReadStream) {
+            const fileName = await this._findFileNameByKey(key);
+            if (fileName) return this._invokeHandler(fileName, handler);
+            return undefined;
+        }
+
         for (const extension of COMMON_LOCAL_FILE_EXTENSIONS) {
             const fileName = `${key}.${extension}`;
             const result = await this._invokeHandler(fileName, handler);
